@@ -1,13 +1,17 @@
 import java.util.*;
 interface StudentProductivityHub {
+    // add more to interface later for other functions
     void displayOptions();
     void executeOption(int option);
 }
     //WE STILL NEED AN ABSTRACT CLASS FOR THE NOTE TAKING, TASK TRACKER, AND SEMESTRIAL OVERVIEW
-abstract class test implements StudentProductivityHub{
+abstract class test{
+    abstract void functionNote();
+    //abstract task
+    //abstract semetrial
     //guys this stuff makes it so the program will stop if the methods aren't implemented yet. edit more stuff hereif you want
 }
-class ProductivityHub extends test {
+class ProductivityHub implements StudentProductivityHub {
     public void displayOptions() {
         System.out.println("1. Note Taking");
         System.out.println("2. Task Tracker");
@@ -17,7 +21,8 @@ class ProductivityHub extends test {
     public void executeOption(int option) {
         switch (option) {
             case 1:
-                System.out.println("Note Taking has been selected.");
+                NoteTaking notes = new NoteTaking();
+                notes.functionNote();
                 break;
             case 2:
                 System.out.println("Task Tracker has beenselected.");   
@@ -31,7 +36,7 @@ class ProductivityHub extends test {
                 break;
             default:
                 while (true) {
-                    System.out.println("Please select a valid option.");
+                    System.out.println("(Please select a valid option)");
                     Scanner new_input = new Scanner(System.in);
                     int newOption = new_input.nextInt();
                     if (newOption >= 1 && newOption <= 4) {
@@ -43,13 +48,25 @@ class ProductivityHub extends test {
         }
     }
 }
+
+class NoteTaking extends test {
+    void functionNote() {
+            System.out.println("Note Taking has been selected.");
+            //add methods)
+        }
+}
 public class App {
     public static void main(String[] args) throws Exception {
         Scanner user_input = new Scanner(System.in);
-        System.out.println("Hi and Welcome to the Integrated Student Productivity Hub!");
+        System.out.println("Welcome to the Integrated Student Productivity Hub!");
+        System.out.println("Please input your name and course.");
+        String name = user_input.nextLine();
+        String course = user_input.nextLine();
+        System.out.println("Hello " + name + " from " + course + "!");
+        
         System.out.println("Choose between the following options to continue: ");
         ProductivityHub hub = new ProductivityHub();
-
+        hub.displayOptions();
         int option = user_input.nextInt();
         hub.executeOption(option);
       //HI
