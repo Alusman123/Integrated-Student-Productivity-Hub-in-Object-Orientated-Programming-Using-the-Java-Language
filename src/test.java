@@ -2,6 +2,6 @@
 abstract class test{
     abstract void functionNote();
     abstract void functionTask();
-    abstract void functionSemestrial();
+    abstract void functionSemestral();
     //guys this stuff makes it so the program will stop if the methods aren't implemented yet. edit more stuff hereif you want
 }

@@ -4,7 +4,7 @@ class ProductivityHub implements StudentProductivityHub {
     public void displayOptions() {
         System.out.println("1. Note Taking");
         System.out.println("2. Task Tracker");
-        System.out.println("3. Semestrial Overview");
+        System.out.println("3. Semestral Overview");
         System.out.println("4. Exit");
     }
     public void executeOption(int option) {
@@ -14,10 +14,10 @@ class ProductivityHub implements StudentProductivityHub {
                 notes.functionNote();
                 break;
             case 2:
-                System.out.println("Task Tracker has beenselected.");   
+                System.out.println("Task Tracker has been selected.");   
                 break;
             case 3:
-                System.out.println("Semestrial Overview has been selected.");
+                System.out.println("Semestral Overview has been selected.");
                 break;
             case 4: 
                 System.out.println("(User has chosen to exit the program)");
