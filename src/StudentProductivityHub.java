@@ -1,12 +1,12 @@
 interface StudentProductivityHub {
     // napaka pogi ni dwayne izee
-    // add more to interface later for other functions
+    //ok
     void displayOptions();
     void executeOption(int option);
 }
 
 class ProductivityHub implements StudentProductivityHub {
-  
+    // one object per feature, created ONCE, so notes and tasks are never lost
     private final NoteTaking notes = new NoteTaking(this);
     private final TaskTracker tracker = new TaskTracker(this);
     private final SemestralOverview overview = new SemestralOverview(this, tracker);
@@ -50,6 +50,12 @@ class ProductivityHub implements StudentProductivityHub {
                 break;
         }
     }
+
+   
+    private void runFeature(test feature) {
+        feature.function();
+    }
+}
 
    
     private void runFeature(test feature) {

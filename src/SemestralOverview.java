@@ -27,7 +27,7 @@ public class SemestralOverview extends test {
             System.out.println("\nHere are the courses you need to take this semester:\n");
             for (Course c : courses) {
                 c.displayInfo();
-                tracker.viewTasks(c.getCode());   // data sa task tracker to boi
+                tracker.viewTasks(c.getCode());   // data from the Task Tracker here
                 System.out.println();
             }
             tracker.remindUnfinished();
@@ -35,7 +35,7 @@ public class SemestralOverview extends test {
         returnHome();
     }
 
-    //ang haba grage
+    // sample curriculum: 
     private void loadCourses(int program, int year) {
         courses.clear();
         if (program == 1 && year == 1) {

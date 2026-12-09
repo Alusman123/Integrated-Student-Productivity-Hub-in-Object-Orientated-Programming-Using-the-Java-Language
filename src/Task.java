@@ -32,7 +32,7 @@ public class Task {
         done = true;
     }
 
-    // overriding toString() so a Task prints nicely and whimsically charot
+    // overriding toString() so a Task prints nicely and whimsically
     @Override
     public String toString() {
         String status = done ? "[Done]" : "[Not done]";
