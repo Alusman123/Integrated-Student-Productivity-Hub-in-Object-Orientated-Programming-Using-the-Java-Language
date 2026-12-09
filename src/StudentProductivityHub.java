@@ -8,10 +8,12 @@ interface StudentProductivityHub {
 
 class ProductivityHub implements StudentProductivityHub {
     private final NoteTaking notes = new NoteTaking(this);
-    private final TaskTracker tracker = new TaskTracker(this);
-
+    private final TaskTracker taskTracker = new TaskTracker(this);
+    // add the object the refers to the other classes like the one above 
+    //cess for task tracker
+    //chad for semestral overview
         public void displayOptions() {
-        System.out.println("1. Note Taking"); 
+        System.out.println("1. Note Taking");
         System.out.println("2. Task Tracker");
         System.out.println("3. Semestral Overview");
         System.out.println("4. Exit");
@@ -24,7 +26,7 @@ class ProductivityHub implements StudentProductivityHub {
                 break;
             case 2:
                 System.out.println("\nTask Tracker has been selected.");
-                tracker.function();
+                taskTracker.function();
                 break;
             case 3:
                 System.out.println("\nSemestral Overview has been selected.");
