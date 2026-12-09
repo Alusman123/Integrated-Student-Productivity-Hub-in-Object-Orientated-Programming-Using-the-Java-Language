@@ -27,7 +27,7 @@ public class SemestralOverview extends test {
             System.out.println("\nHere are the courses you need to take this semester:\n");
             for (Course c : courses) {
                 c.displayInfo();
-                tracker.viewTasks(c.getCode());   // data from the Task Tracker
+                tracker.viewTasks(c.getCode());   // data sa task tracker to boi
                 System.out.println();
             }
             tracker.remindUnfinished();
