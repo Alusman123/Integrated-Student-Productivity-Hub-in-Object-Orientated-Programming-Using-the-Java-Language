@@ -7,7 +7,8 @@ interface StudentProductivityHub {
 }
 
 class ProductivityHub implements StudentProductivityHub {
-    public void displayOptions() {
+    private final NoteTaking notes = new NoteTaking(this);
+        public void displayOptions() {
         System.out.println("1. Note Taking");
         System.out.println("2. Task Tracker");
         System.out.println("3. Semestral Overview");
@@ -17,7 +18,6 @@ class ProductivityHub implements StudentProductivityHub {
         switch (option) {
             case 1:
                 System.out.println("\nNote Taking has been selected.");
-                NoteTaking notes = new NoteTaking();
                 notes.function();
                 break;
             case 2:

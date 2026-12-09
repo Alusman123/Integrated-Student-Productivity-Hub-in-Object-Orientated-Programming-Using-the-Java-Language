@@ -10,10 +10,10 @@ public class App {
         System.out.println("Hello " + name + " from " + course + "!");
         
         System.out.println("Choose between the following options to continue: ");
-        ProductivityHub hub = new ProductivityHub();
-        hub.displayOptions();
+        ProductivityHub h = new ProductivityHub();
+        h.displayOptions();
         int option = user_input.nextInt();
-        hub.executeOption(option);
+        h.executeOption(option);
       //HI
       //NAPAKA POGI NI DWAYNE IZEE FERNANDEZ
 

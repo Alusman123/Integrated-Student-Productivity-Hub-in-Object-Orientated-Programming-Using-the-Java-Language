@@ -4,13 +4,18 @@ import java.util.Scanner;
 
 public class NoteTaking extends test {
     private final Scanner scanner = new Scanner(System.in);
-    List<String> notes = new ArrayList<>();
+    private final List<String> notes = new ArrayList<>();
+    private ProductivityHub hub;
 
+    public NoteTaking(ProductivityHub hub) {
+        this.hub = hub;
+    }
     void function() {
         DividerForText();
-        System.out.println("Would you like to create a new note or view existing notes?");
+        System.out.println("Would you like to create a new note, view existing notes, or delete a note?");
         System.out.println("1. Create a new note");
         System.out.println("2. View existing notes");
+        System.out.println("3. Delete a note");
         int choice = scanner.nextInt();
         scanner.nextLine(); 
         switch (choice) {
@@ -32,10 +37,31 @@ public class NoteTaking extends test {
                 returnHome();
             }             
                 break;
+            case 3:
+                if (notes.isEmpty()) {
+                    System.out.println("No notes available to delete.");
+                    function();
+                } else {
+                    System.out.println("Existing notes:");
+                    for (int i = 0; i < notes.size(); i++) {
+                        System.out.println((i + 1) + ". " + notes.get(i));
+                    }
+                    System.out.println("Enter the number of the note you want to delete:");
+                    int noteIndex = scanner.nextInt() - 1;
+                    if (noteIndex >= 0 && noteIndex < notes.size()) {
+                        notes.remove(noteIndex);
+                        System.out.println("Note deleted successfully.");
+                        function();
+                    } else {
+                        System.out.println("Invalid note number.");
+                        function(); 
+                    }
+                }
+                break;
             default:
                 System.out.println("Invalid choice. Please select a valid option.");
                 function(); 
-                break;
+            break;
         }
     }
     void returnHome() {
@@ -43,7 +69,6 @@ public class NoteTaking extends test {
         System.out.println("Would you like to return to the main menu? (Y/N)");
         String response = scanner.nextLine();
         if (response.equalsIgnoreCase("Y")) {
-            StudentProductivityHub hub = new ProductivityHub();
             hub.displayOptions();
             int option = scanner.nextInt();
             hub.executeOption(option);
