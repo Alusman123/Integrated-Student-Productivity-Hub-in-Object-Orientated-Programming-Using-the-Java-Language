@@ -1,6 +1,6 @@
 interface StudentProductivityHub {
     // napaka pogi ni dwayne izee
-    //ok
+    // add more to interface later for other functions
     void displayOptions();
     void executeOption(int option);
 }
@@ -51,16 +51,8 @@ class ProductivityHub implements StudentProductivityHub {
         }
     }
 
-   
+    
     private void runFeature(test feature) {
         feature.function();
     }
 }
-
-   
-    private void runFeature(test feature) {
-        feature.function();
-    }
-}
-StudentProductivityHub.java
-3 KB
