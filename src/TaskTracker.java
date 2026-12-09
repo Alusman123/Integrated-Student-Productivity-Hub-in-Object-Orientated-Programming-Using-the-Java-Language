@@ -1,145 +1,142 @@
-import java.util.Scanner;
+import java.util.ArrayList;
 
 public class TaskTracker extends test {
-    private final Scanner scanner = new Scanner(System.in);
-    private final ProductivityHub hub;
-    private final String[] tasks = new String[50];
-    private final String[] taskStatus = new String[50];
-    private int taskCount = 0;
+    private final ArrayList<Task> tasks = new ArrayList<>();
+    private ProductivityHub hub;
 
     public TaskTracker(ProductivityHub hub) {
         this.hub = hub;
     }
 
-    @Override
     public void function() {
         DividerForText();
-        remindUnfinishedTasks();
-
+        System.out.println("What would you like to do?");
         System.out.println("1. Add a task");
         System.out.println("2. View tasks");
-        System.out.println("3. Delete a task");
-        System.out.println("4. Return to main menu");
-        System.out.print("Choose an option: ");
-
-        int choice = scanner.nextInt();
-        scanner.nextLine();
-
-        if (choice == 1) {
-            addTask();
-            function();
-        } else if (choice == 2) {
-            viewTasks();
-            returnHome();
-        } else if (choice == 3) {
-            deleteTask();
-            function();
-        } else if (choice == 4) {
-            returnHome();
-        } else {
-            System.out.println("Invalid choice. Please try again.");
-            function();
+        System.out.println("3. Mark a task as done");
+        System.out.println("4. Delete a task");
+        int choice = readInt();
+        switch (choice) {
+            case 1:
+                addTask();
+                function();
+                break;
+            case 2:
+                viewTasks();
+                remindUnfinished();
+                returnHome();
+                break;
+            case 3:
+                markTaskDone();
+                function();
+                break;
+            case 4:
+                deleteTask();
+                function();
+                break;
+            default:
+                System.out.println("Invalid choice. Please select a valid option.");
+                function();
+                break;
         }
     }
 
-    public void addTask() {
-        if (taskCount >= 50) {
-            System.out.println("Task list is full.");
-            return;
-        }
-
-        System.out.print("Enter course: ");
+    private void addTask() {
+        System.out.println("Enter the course code (example: IT101):");
         String course = scanner.nextLine();
-
-        System.out.print("Enter priority (High / Medium / Low): ");
+        System.out.println("Enter the task:");
+        String title = scanner.nextLine();
+        System.out.println("Enter the priority (High/Medium/Low) or press Enter for Medium:");
         String priority = scanner.nextLine();
-
-        System.out.print("Enter deadline: ");
+        System.out.println("Enter the deadline (example: Dec 15):");
         String deadline = scanner.nextLine();
 
-        tasks[taskCount] = "[" + course + "] Priority: " + priority + " | Deadline: " + deadline;
-        taskStatus[taskCount] = "Not Done";
-        taskCount++;
-
-        System.out.println("Task added!");
+        if (priority.isEmpty()) {
+            tasks.add(new Task(course, title, deadline));
+        } else {
+            tasks.add(new Task(course, title, priority, deadline));
+        }
+        System.out.println("Task added successfully.");
     }
 
+    // method overloading: view ALL tasks...
     public void viewTasks() {
-        if (taskCount == 0) {
+        if (tasks.isEmpty()) {
             System.out.println("No tasks available.");
             return;
         }
-
-        System.out.println("\n--- Task List ---");
-        for (int i = 0; i < taskCount; i++) {
-            System.out.println((i + 1) + ". " + tasks[i] + " [" + taskStatus[i] + "]");
-        }
-
-        System.out.print("Mark a task as Done? Enter task number (or 0 to skip): ");
-        int num = scanner.nextInt();
-        scanner.nextLine();
-
-        if (num >= 1 && num <= taskCount) {
-            taskStatus[num - 1] = "Done";
-            System.out.println("Task marked as Done!");
+        System.out.println("Your tasks:");
+        for (int i = 0; i < tasks.size(); i++) {
+            System.out.println((i + 1) + ". " + tasks.get(i));
         }
     }
 
-    public void deleteTask() {
-        if (taskCount == 0) {
-            System.out.println("No tasks to delete.");
+    // ...or view only the tasks of ONE course (used by the Semestral Overview)
+    public void viewTasks(String course) {
+        boolean found = false;
+        for (Task t : tasks) {
+            if (t.getCourse().equalsIgnoreCase(course)) {
+                System.out.println("   Task: " + t);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("   No tasks for this course yet.");
+        }
+    }
+
+    private void markTaskDone() {
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks available.");
             return;
         }
-
-        System.out.println("\n--- Task List ---");
-        for (int i = 0; i < taskCount; i++) {
-            System.out.println((i + 1) + ". " + tasks[i] + " [" + taskStatus[i] + "]");
-        }
-
-        System.out.print("Enter task number to delete: ");
-        int del = scanner.nextInt();
-        scanner.nextLine();
-
-        if (del >= 1 && del <= taskCount) {
-            // Shift items left so there is no empty gap in the array
-            for (int i = del - 1; i < taskCount - 1; i++) {
-                tasks[i] = tasks[i + 1];
-                taskStatus[i] = taskStatus[i + 1];
-            }
-            tasks[taskCount - 1] = null;
-            taskStatus[taskCount - 1] = null;
-            taskCount--;
-            System.out.println("Task deleted!");
+        viewTasks();
+        System.out.println("Enter the number of the task you finished:");
+        int index = readInt() - 1;
+        if (index >= 0 && index < tasks.size()) {
+            tasks.get(index).markDone();
+            System.out.println("Task marked as done.");
         } else {
             System.out.println("Invalid task number.");
         }
     }
 
-    // Reminds the user only when returning to TaskTracker if unfinished tasks exist
-    private void remindUnfinishedTasks() {
-        boolean hasUnfinished = false;
-
-        for (int i = 0; i < taskCount; i++) {
-            if (taskStatus[i].equals("Not Done")) {
-                if (!hasUnfinished) {
-                    System.out.println("Reminder - Unfinished Tasks:");
-                    hasUnfinished = true;
-                }
-                System.out.println("- " + tasks[i]);
-            }
+    private void deleteTask() {
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks available to delete.");
+            return;
+        }
+        viewTasks();
+        System.out.println("Enter the number of the task you want to delete:");
+        int index = readInt() - 1;
+        if (index >= 0 && index < tasks.size()) {
+            tasks.remove(index);
+            System.out.println("Task deleted successfully.");
+        } else {
+            System.out.println("Invalid task number.");
         }
     }
 
-    @Override
+    // also called by the main menu, so the user is reminded even after using other features
+    public void remindUnfinished() {
+        int count = 0;
+        for (Task t : tasks) {
+            if (!t.isDone()) {
+                count++;
+            }
+        }
+        if (count > 0) {
+            System.out.println("Reminder: you have " + count + " unfinished task(s).");
+        }
+    }
+
     public void returnHome() {
         DividerForText();
-        System.out.print("Would you like to return to the main menu? (Y/N): ");
+        System.out.println("Would you like to return to the main menu? (Y/N)");
         String response = scanner.nextLine();
-
         if (response.equalsIgnoreCase("Y")) {
             hub.displayOptions();
-            int option = scanner.nextInt();
-            scanner.nextLine();
+            int option = readInt();
             hub.executeOption(option);
         } else if (response.equalsIgnoreCase("N")) {
             function();
